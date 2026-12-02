@@ -52,9 +52,9 @@
   "submit": {
     "production": {
       "ios": {
-        "appleId": "REPLACE_WITH_APPLE_ID_EMAIL",
-        "ascAppId": "REPLACE_WITH_APP_STORE_CONNECT_APP_ID",
-        "appleTeamId": "REPLACE_WITH_APPLE_TEAM_ID"
+        "appleId": "muhammednihalofficial1@gmail.com",
+        "ascAppId": "6841643717",
+        "appleTeamId": "CRAAN42G3A"
       },
       "android": {
         "serviceAccountKeyPath": "./credentials/play-service-account.json",
@@ -64,9 +64,9 @@
     },
     "production-admin": {
       "ios": {
-        "appleId": "REPLACE_WITH_APPLE_ID_EMAIL",
-        "ascAppId": "REPLACE_WITH_ADMIN_APP_STORE_CONNECT_APP_ID",
-        "appleTeamId": "REPLACE_WITH_APPLE_TEAM_ID"
+        "appleId": "muhammednihalofficial1@gmail.com",
+        "ascAppId": "6841643717",
+        "appleTeamId": "CRAAN42G3A"
       },
       "android": {
         "serviceAccountKeyPath": "./credentials/play-service-account.json",
@@ -76,9 +76,9 @@
     },
     "production-agent": {
       "ios": {
-        "appleId": "REPLACE_WITH_APPLE_ID_EMAIL",
-        "ascAppId": "REPLACE_WITH_AGENT_APP_STORE_CONNECT_APP_ID",
-        "appleTeamId": "REPLACE_WITH_APPLE_TEAM_ID"
+        "appleId": "muhammednihalofficial1@gmail.com",
+        "ascAppId": "6841643717",
+        "appleTeamId": "CRAAN42G3A"
       },
       "android": {
         "serviceAccountKeyPath": "./credentials/play-service-account.json",

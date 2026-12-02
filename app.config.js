@@ -18,7 +18,8 @@ const VARIANTS = {
     name: 'Clean Pro',
     slug: 'clean-pro',
     androidPackage: 'com.cleanpro.app',
-    iosBundleId: 'com.cleanpro.app',
+    // Must match the App ID registered in the Apple Developer portal.
+    iosBundleId: 'com.davro.cleapro',
     androidBg: '#1B6FC4',
     // Gradient layer behind the adaptive icon; the admin/agent apps keep a
     // flat colour so the three apps stay easy to tell apart on a home screen.
