@@ -18,7 +18,8 @@ const VARIANTS = {
     name: 'Clean Pro',
     slug: 'clean-pro',
     androidPackage: 'com.cleanpro.app',
-    iosBundleId: 'com.cleanpro.app',
+    // Must match the App ID registered in the Apple Developer portal.
+    iosBundleId: 'com.cleanpro.clean',
     androidBg: '#1B6FC4',
     // Gradient layer behind the adaptive icon; the admin/agent apps keep a
     // flat colour so the three apps stay easy to tell apart on a home screen.
@@ -30,7 +31,7 @@ const VARIANTS = {
     name: 'Clean Pro Admin',
     slug: 'clean-pro-admin',
     androidPackage: 'com.cleanpro.admin',
-    iosBundleId: 'com.cleanpro.admin',
+    iosBundleId: 'com.cleanpro.clean',
     androidBg: '#0A3D7A',
     // Reuses the former Partner EAS project. Override with EAS_PROJECT_ID_ADMIN.
     projectId: process.env.EAS_PROJECT_ID_ADMIN || '0bcacbcf-844d-4722-9805-e80faccde9aa',
@@ -39,7 +40,7 @@ const VARIANTS = {
     name: 'Clean Pro Agent',
     slug: 'clean-pro-agent',
     androidPackage: 'com.cleanpro.agent',
-    iosBundleId: 'com.cleanpro.agent',
+    iosBundleId: 'com.cleanpro.clean',
     androidBg: '#0A5C3D',
     // Needs its own EAS project: run `eas init` for this app, then set
     // EAS_PROJECT_ID_AGENT (or replace the empty default below).

@@ -13,7 +13,7 @@
       "backgroundColor": "#F3F8FF"
     },
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
