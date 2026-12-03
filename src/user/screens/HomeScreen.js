@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   Image,
   ImageBackground,
-  Dimensions,
+  useWindowDimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
@@ -65,7 +65,7 @@ export default function HomeScreen({ navigation }) {
   const { addresses, selectedAddressId } = useApp();
   const { profile } = useAuth();
   const insets = useSafeAreaInsets();
-  const [{ width: SCREEN_W }] = useState(() => Dimensions.get('window'));
+  const { width: SCREEN_W } = useWindowDimensions();
   const [heroH, setHeroH] = useState(0);
   const [services, setServices] = useState([]);
   const [orders, setOrders] = useState([]);

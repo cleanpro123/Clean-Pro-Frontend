@@ -14,11 +14,8 @@ import { radii, spacing } from '../../shared/theme/colors';
 import { useTheme } from '../../shared/theme/ThemeContext';
 import { useI18n } from '../../shared/i18n/LanguageContext';
 
-const { width: SCREEN_W } = Dimensions.get('window');
 const SIDE = spacing.md;
 const GAP = 14;
-const CARD_WIDTH = SCREEN_W - SIDE * 2;
-const SNAP = CARD_WIDTH + GAP;
 const CARD_HEIGHT = 200;
 
 const slides = [
@@ -74,6 +71,17 @@ export default function PromoCarousel({ onPressSlide }) {
   const { t } = useI18n();
   const listRef = useRef(null);
   const [index, setIndex] = useState(0);
+  // Card width follows the space the carousel actually gets (phone, tablet,
+  // resized web window), so it lines up with the other full-width boxes.
+  const [wrapW, setWrapW] = useState(() => Dimensions.get('window').width);
+  const CARD_WIDTH = Math.max(0, wrapW - SIDE * 2);
+  const SNAP = CARD_WIDTH + GAP;
+
+  // Keep the current slide in view when the width changes.
+  useEffect(() => {
+    listRef.current?.scrollToOffset({ offset: index * SNAP, animated: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [SNAP]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -85,13 +93,21 @@ export default function PromoCarousel({ onPressSlide }) {
       setIndex(next);
     }, 4500);
     return () => clearInterval(timer);
-  }, [index]);
+  }, [index, SNAP]);
 
   return (
-    <View style={{ paddingBottom: spacing.sm }}>
+    <View
+      style={{ paddingBottom: spacing.sm }}
+      onLayout={(e) => {
+        const w = Math.round(e.nativeEvent.layout.width);
+        if (w && w !== wrapW) setWrapW(w);
+      }}
+    >
       <FlatList
         ref={listRef}
         data={slides}
+        extraData={CARD_WIDTH}
+        getItemLayout={(_, i) => ({ length: SNAP, offset: SIDE + SNAP * i, index: i })}
         keyExtractor={(item) => item.id}
         horizontal
         showsHorizontalScrollIndicator={false}
