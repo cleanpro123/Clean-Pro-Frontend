@@ -4,6 +4,7 @@ import { AuthScreen, AuthBanner, ResendRow } from '../components/AuthUI';
 import { useAuth } from '../state/AuthContext';
 import useResendTimer from '../hooks/useResendTimer';
 import { useI18n } from '../i18n/LanguageContext';
+import { errorText } from '../api/errors';
 
 // After a code is sent, hold the user on this screen for a short window so they
 // can't bounce back to the form and re-request a code that would invalidate the
@@ -90,7 +91,7 @@ export default function SignupOtpScreen({ navigation, route }) {
       setNotice(t('signupOtp.newCodeSent'));
       resendTimer.start();
     } catch (e) {
-      setError(e.message || t('signupOtp.resendFailed'));
+      setError(errorText(e, t, 'signupOtp.resendFailed'));
     } finally {
       setBusy(false);
     }

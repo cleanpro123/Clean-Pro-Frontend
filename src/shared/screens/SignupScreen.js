@@ -13,6 +13,7 @@ import { spacing } from '../theme/colors';
 import { useTheme } from '../theme/ThemeContext';
 import { useAuth } from '../state/AuthContext';
 import { useI18n } from '../i18n/LanguageContext';
+import { errorText } from '../api/errors';
 
 export default function SignupScreen({ navigation }) {
   const { colors } = useTheme();
@@ -70,7 +71,7 @@ export default function SignupScreen({ navigation }) {
         avatar,
       });
     } catch (e) {
-      setError(e.message || t('signup.errGeneric'));
+      setError(errorText(e, t, 'signup.errGeneric'));
     } finally {
       setBusy(false);
     }

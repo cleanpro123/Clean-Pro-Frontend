@@ -21,12 +21,36 @@ function url(path) {
   return `${API_BASE_URL}${API_PREFIX}${path}`;
 }
 
+// Messages shown instead of raw server/network errors. Screens translate via
+// err.i18nKey (see errorText in ./errors); err.message is the English fallback.
+const FRIENDLY = {
+  network: {
+    key: 'errors.network',
+    message: "Can't reach Clean Pro. Check your internet connection and try again.",
+  },
+  emailSend: {
+    key: 'errors.emailSendFailed',
+    message: "We couldn't send the verification code right now. Please try again in a few minutes.",
+  },
+  server: { key: 'errors.server', message: 'Something went wrong. Please try again.' },
+};
+
 async function rawFetch(path, options = {}, withAuth = true) {
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
   if (withAuth && _state.accessToken) {
     headers.Authorization = `Bearer ${_state.accessToken}`;
   }
-  const res = await fetch(url(path), { ...options, headers });
+  let res;
+  try {
+    res = await fetch(url(path), { ...options, headers });
+  } catch (cause) {
+    // Offline, DNS failure, server unreachable — fetch itself rejected.
+    const err = new Error(FRIENDLY.network.message);
+    err.code = 'NETWORK_ERROR';
+    err.i18nKey = FRIENDLY.network.key;
+    err.cause = cause;
+    throw err;
+  }
   const text = await res.text();
   let body;
   try {
@@ -72,10 +96,22 @@ export async function apiRequest(path, options = {}, { auth = true, retry = true
   }
   if (status === 204) return undefined;
   if (status < 200 || status >= 300 || !body?.ok) {
-    const err = new Error(body?.error?.message || `HTTP ${status}`);
+    const code = body?.error?.code;
+    let message = body?.error?.message || `HTTP ${status}`;
+    let i18nKey;
+    // 5xx bodies can carry internals (hostnames, IPs, stack text) — never show
+    // them to users; keep the original on err.serverMessage for debugging.
+    if (status >= 500 || code === 'BAD_RESPONSE') {
+      const friendly = code === 'EMAIL_SEND_FAILED' ? FRIENDLY.emailSend : FRIENDLY.server;
+      message = friendly.message;
+      i18nKey = friendly.key;
+    }
+    const err = new Error(message);
     err.status = status;
-    err.code = body?.error?.code;
+    err.code = code;
     err.details = body?.error?.details;
+    err.i18nKey = i18nKey;
+    err.serverMessage = body?.error?.message;
     throw err;
   }
   return body.data;

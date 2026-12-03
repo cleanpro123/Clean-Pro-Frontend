@@ -15,6 +15,7 @@ import { useTheme } from '../theme/ThemeContext';
 import { useAuth } from '../state/AuthContext';
 import useResendTimer from '../hooks/useResendTimer';
 import { useI18n } from '../i18n/LanguageContext';
+import { errorText } from '../api/errors';
 
 // After the code is sent, hold the user on the verify step for a short window so
 // they can't go back and re-request a code that would invalidate the one they
@@ -112,7 +113,7 @@ export default function ForgotPasswordScreen({ navigation, route }) {
       resendTimer.start();
       armBackLock();
     } catch (e) {
-      setError(e.message || t('forgot.sendCodeError'));
+      setError(errorText(e, t, 'forgot.sendCodeError'));
     } finally {
       setBusy(false);
     }

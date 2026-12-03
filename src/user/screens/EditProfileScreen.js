@@ -21,6 +21,7 @@ import { api } from '../../shared/api/client';
 import AvatarPicker from '../../shared/components/AvatarPicker';
 import useResendTimer from '../../shared/hooks/useResendTimer';
 import { useI18n } from '../../shared/i18n/LanguageContext';
+import { errorText } from '../../shared/api/errors';
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
@@ -99,7 +100,7 @@ export default function EditProfileScreen({ navigation }) {
       setEmailNotice(t('editProfile.codeSentNotice', { email: next }));
       resendTimer.start();
     } catch (e) {
-      setEmailError(e.message || t('editProfile.couldNotSendCode'));
+      setEmailError(errorText(e, t, 'editProfile.couldNotSendCode'));
     } finally {
       setEmailBusy(false);
     }
