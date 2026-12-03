@@ -489,18 +489,18 @@ export default function HomeScreen({ navigation }) {
         {/* STATS */}
         <View style={styles.statsRow}>
           <View style={styles.statCol}>
-            <Text style={styles.statValue}>12k+</Text>
-            <Text style={styles.statLabel}>{t('home.statHappyCustomers')}</Text>
+            <Text style={styles.statValue}>{t('home.statFreeValue')}</Text>
+            <Text style={styles.statLabel}>{t('home.statFreeLabel')}</Text>
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statCol}>
-            <Text style={styles.statValue}>4.9★</Text>
-            <Text style={styles.statLabel}>{t('home.statAvgRating')}</Text>
+            <Text style={styles.statValue}>{t('home.statLiveValue')}</Text>
+            <Text style={styles.statLabel}>{t('home.statLiveLabel')}</Text>
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statCol}>
-            <Text style={styles.statValue}>24h</Text>
-            <Text style={styles.statLabel}>{t('home.statTurnaround')}</Text>
+            <Text style={styles.statValue}>{t('home.statClearValue')}</Text>
+            <Text style={styles.statLabel}>{t('home.statClearLabel')}</Text>
           </View>
         </View>
 
